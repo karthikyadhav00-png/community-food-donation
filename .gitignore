@@ -1,0 +1,20 @@
+# Backend
+backend/.env
+backend/data/
+
+# Frontend
+frontend/.env
+
+# Dependencies
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Production
+build/
+.env
+.env.local
+*.log
+npm-debug.log*
+.env.example
+data/
