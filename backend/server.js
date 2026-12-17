@@ -3,12 +3,13 @@ const cors = require('cors');
 const morgan = require('morgan');
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const seedCategories = require('./src/models/FoodCategory').seedCategories;
+const FoodCategory = require('./src/models/FoodCategory');
+const seedCategories = FoodCategory.seedCategories;
 
 // Load environment variables first
 require('dotenv').config({ path: './src/config/.env' });
 
-const { PORT = 5000 } = process.env;
+const { PORT = 5001 } = process.env;
 
 const app = express();
 
@@ -89,18 +90,12 @@ async function start() {
 
   // Try real MongoDB first, fall back to in-memory
   try {
-    await mongoose.connect(mongoUri, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
+    await mongoose.connect(mongoUri);
     console.log(`MongoDB Connected: ${mongoUri}`);
   } catch (error) {
     console.log('MongoDB not available, using in-memory database...');
     const mongoServer = await MongoMemoryServer.create();
-    await mongoose.connect(mongoServer.getUri(), {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
+    await mongoose.connect(mongoServer.getUri());
     console.log('MongoDB Memory Server Connected');
   }
 

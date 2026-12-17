@@ -4,10 +4,24 @@ const Donor = require('../models/Donor');
 const RecipientOrganization = require('../models/RecipientOrganization');
 const Admin = require('../models/Admin');
 const FoodCategory = require('../models/FoodCategory');
-const connectDB = require('../config/db');
 const bcrypt = require('bcryptjs');
+const { MongoMemoryServer } = require('mongodb-memory-server');
 
 // Connect to database
+async function connectDB() {
+  const mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/foodDonationDB';
+
+  try {
+    await mongoose.connect(mongoUri);
+    console.log(`MongoDB Connected: ${mongoUri}`);
+  } catch (error) {
+    console.log('MongoDB not available, using in-memory database...');
+    const mongoServer = await MongoMemoryServer.create();
+    await mongoose.connect(mongoServer.getUri());
+    console.log('MongoDB Memory Server Connected');
+  }
+}
+
 connectDB();
 
 // Sample data
